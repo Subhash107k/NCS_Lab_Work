@@ -1,6 +1,6 @@
 # Lab Report 01: Caesar Cipher (LaTeX Project)
 
-University-standard LaTeX laboratory report template and complete source for **Cosmos College of Management and Technology** (Affiliated to Pokhara University), Department of ICT.
+LaTeX laboratory report and Python implementation for **Lab 01: Caesar Cipher**.
 
 ## Project Structure
 
@@ -31,32 +31,6 @@ Original Message: Hello
 Encrypted Message: Khoor
 Decrypted Message: Hello
 ```
-
-## Editing Report Metadata
-
-All institutional, student, and date fields are defined at the top of `main.tex` inside Section **1. Editable Document Metadata**:
-
-```latex
-\newcommand{\InstitutionName}{COSMOS COLLEGE OF MANAGEMENT AND TECHNOLOGY}
-\newcommand{\Affiliation}{Affiliated to Pokhara University}
-\newcommand{\CollegeLocation}{Sitapaila, Kathmandu}
-\newcommand{\CollegeLogoPath}{assets/college_logo.png}
-
-\newcommand{\ReportTitle}{LAB REPORT ON: Caesar Cipher}
-\newcommand{\LabReportNumber}{01}
-
-\newcommand{\StudentName}{Shubhash Kumar Thakur}
-\newcommand{\StudentRollNo}{230334}
-\newcommand{\StudentFaculty}{BE Computer}
-\newcommand{\StudentGroup}{B}
-\newcommand{\DepartmentName}{ICT}
-
-\newcommand{\PracticalDate}{09/25/2026}
-\newcommand{\SubmissionDate}{12/01/2026}
-\newcommand{\SubmittedToInstructor}{} % Optional: add instructor name
-```
-
-Update any macro above and recompile—the cover page, running headers, and PDF metadata update automatically.
 
 ## Compilation Instructions
 

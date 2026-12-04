@@ -2,16 +2,6 @@
 
 A collection of hands-on **Network and Cyber Security** laboratory exercises covering networking fundamentals, network configuration, security concepts, cryptography, ethical hacking, and practical cybersecurity techniques using industry-relevant tools.
 
-## Academic Information
-
-| Field | Details |
-| --- | --- |
-| **Institution** | Cosmos College of Management and Technology *(Affiliated to Pokhara University)* |
-| **Location** | Sitapaila, Kathmandu |
-| **Department** | ICT |
-| **Faculty / Group** | BE Computer — Group B |
-| **Student** | Shubhash Kumar Thakur (Roll No.: `230334`) |
-
 ## Laboratory Index
 
 | Lab | Topic | Implementation | Report | Practical Date | Submission Date |
