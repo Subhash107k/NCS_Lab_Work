@@ -10,7 +10,7 @@ Lab_1/
 │   └── college_logo.png      # College emblem used on the cover page
 ├── caesar_cipher.py          # Standalone Python 3 implementation
 ├── main.tex                  # Complete LaTeX source document
-├── main.pdf                  # Compiled PDF report
+├── caesar_Cipher.pdf         # Compiled PDF report
 └── README.md                 # Compilation and customization guide
 ```
 
@@ -81,27 +81,27 @@ Open a terminal inside `Lab_1/` and run one of the following commands. Run twice
 
 **Using XeLaTeX (uses system Times New Roman on Windows/macOS):**
 ```bash
-xelatex main.tex
-xelatex main.tex
+xelatex -jobname=caesar_Cipher main.tex
+xelatex -jobname=caesar_Cipher main.tex
 ```
 
 **Using LuaLaTeX:**
 ```bash
-lualatex main.tex
-lualatex main.tex
+lualatex -jobname=caesar_Cipher main.tex
+lualatex -jobname=caesar_Cipher main.tex
 ```
 
 **Using pdfLaTeX:**
 ```bash
-pdflatex main.tex
-pdflatex main.tex
+pdflatex -jobname=caesar_Cipher main.tex
+pdflatex -jobname=caesar_Cipher main.tex
 ```
 
 **Using `latexmk` (automatic multi-pass build):**
 ```bash
-latexmk -xelatex main.tex
+latexmk -xelatex -jobname=caesar_Cipher main.tex
 # or
-latexmk -pdf main.tex
+latexmk -pdf -jobname=caesar_Cipher main.tex
 ```
 
 ## Included Packages

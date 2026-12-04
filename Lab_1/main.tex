@@ -10,7 +10,6 @@
 %    Update any field below to customize the cover page, headers, and PDF info.
 % ==============================================================================
 \newcommand{\InstitutionName}{COSMOS COLLEGE OF MANAGEMENT AND TECHNOLOGY}
-\newcommand{\InstitutionShort}{Cosmos College of Management and Technology}
 \newcommand{\Affiliation}{Affiliated to Pokhara University}
 \newcommand{\CollegeLocation}{Sitapaila, Kathmandu}
 \newcommand{\CollegeLogoPath}{assets/college_logo.png}
@@ -128,12 +127,11 @@
 \displaywidowpenalty=10000
 \emergencystretch=1.5em
 
-% Section and Subsection styling
+% Section and Subsection styling (no heading underlines)
 \titleformat{\section}
     {\normalfont\fontsize{14}{17}\selectfont\bfseries\color{headingcolor}}
     {\thesection.}{0.55em}{}
-    [{\vspace{2pt}\color{rulegray}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt plus 2pt minus 1pt}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 2pt minus 1pt}
 
 \titleformat{\subsection}
     {\normalfont\fontsize{12.5}{15}\selectfont\bfseries\color{subheadingcolor}}
@@ -193,26 +191,6 @@
     after skip=10pt
 }
 
-% Cover page double horizontal rules
-\newcommand{\CoverDoubleRuleTop}{%
-    \noindent\begin{minipage}{\textwidth}%
-        \setlength{\parskip}{0pt}%
-        \offinterlineskip%
-        {\color{headingcolor}\rule{\textwidth}{1.4pt}}\par
-        \vspace{2pt}%
-        {\color{rulegray}\rule{\textwidth}{0.5pt}}%
-    \end{minipage}%
-}
-\newcommand{\CoverDoubleRuleBottom}{%
-    \noindent\begin{minipage}{\textwidth}%
-        \setlength{\parskip}{0pt}%
-        \offinterlineskip%
-        {\color{rulegray}\rule{\textwidth}{0.5pt}}\par
-        \vspace{2pt}%
-        {\color{headingcolor}\rule{\textwidth}{1.4pt}}%
-    \end{minipage}%
-}
-
 % Python source code formatting via listings
 \renewcommand{\lstlistingname}{Listing}
 \lstdefinestyle{pythonacademic}{
@@ -259,47 +237,32 @@
     \singlespacing
     \setlength{\parskip}{0pt}
 
-    \CoverDoubleRuleTop
-
-    \vspace{1.0cm}
+    \vspace*{0.9cm}
 
     {\centering
-        % Institution Header
-        {\fontsize{15}{19}\selectfont\bfseries\color{headingcolor}\InstitutionName\par}
-        \vspace{0.25cm}
-        {\fontsize{12.5}{16}\selectfont\itshape\color{subheadingcolor}(\Affiliation)\par}
-        \vspace{0.15cm}
-        {\fontsize{12}{15}\selectfont\color{subheadingcolor}\CollegeLocation\par}
+        % Enhanced Single-Line Institution Header
+        \makebox[\textwidth][c]{\resizebox{1.03\textwidth}{!}{\bfseries\color{headingcolor}\InstitutionName}}\par
+        \vspace{0.32cm}
+        {\fontsize{13}{17}\selectfont\itshape\color{subheadingcolor}(\Affiliation)\par}
+        \vspace{0.18cm}
+        {\fontsize{12.5}{16}\selectfont\color{subheadingcolor}\CollegeLocation\par}
 
-        \vspace{1.4cm}
+        \vspace{1.8cm}
 
         % Prominent Centered College Logo
         \IfFileExists{\CollegeLogoPath}{%
-            \includegraphics[width=4.2cm,keepaspectratio]{\CollegeLogoPath}%
+            \includegraphics[width=4.5cm,keepaspectratio]{\CollegeLogoPath}%
         }{%
-            \fbox{\parbox[c][4.2cm][c]{4.2cm}{\centering\small\color{mutedgray}%
+            \fbox{\parbox[c][4.5cm][c]{4.5cm}{\centering\small\color{mutedgray}%
                 College Logo Placeholder\\[4pt]\texttt{college\_logo.png}}}%
         }\par
 
-        \vspace{1.4cm}
+        \vspace{1.8cm}
 
-        % Laboratory Report Title Block
-        {\color{headingcolor}\rule{0.84\textwidth}{0.8pt}}\par
-        \vspace{0.55cm}
-        {\fontsize{17}{22}\selectfont\bfseries\color{headingcolor}\ReportTitle\par}
-        \vspace{0.32cm}
-        {\fontsize{13}{17}\selectfont\bfseries\color{subheadingcolor}Lab Report Number: \LabReportNumber\par}
-        \vspace{0.55cm}
-        {\color{headingcolor}\rule{0.84\textwidth}{0.8pt}}\par
-
-        \vspace{0.9cm}
-
-        % Dates Summary
-        \renewcommand{\arraystretch}{1.2}
-        \begin{tabular}{@{}r@{\hspace{0.5em}}l@{\hspace{1.8cm}}r@{\hspace{0.5em}}l@{}}
-            \textbf{Practical Date:} & \PracticalDate &
-            \textbf{Submission Date:} & \SubmissionDate \\
-        \end{tabular}\par
+        % Laboratory Report Title Block (no underlines)
+        {\fontsize{18}{23}\selectfont\bfseries\color{headingcolor}\ReportTitle\par}
+        \vspace{0.35cm}
+        {\fontsize{13.5}{17}\selectfont\bfseries\color{subheadingcolor}Lab Report Number: \LabReportNumber\par}
     }
 
     \vfill
@@ -311,9 +274,9 @@
         {\fontsize{12.5}{16}\selectfont\bfseries\color{headingcolor}Submitted By}\par
         \vspace{3pt}
         {\color{headingcolor}\rule{\linewidth}{0.7pt}}\par
-        \vspace{6pt}
-        \renewcommand{\arraystretch}{1.35}
-        \begin{tabular}{@{}l@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+        \vspace{8pt}
+        \renewcommand{\arraystretch}{1.38}
+        \begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{4.8cm}@{}}
             \textbf{Name:}     & \StudentName \\
             \textbf{Roll No.:} & \StudentRollNo \\
             \textbf{Faculty:}  & \StudentFaculty \\
@@ -326,20 +289,19 @@
         {\fontsize{12.5}{16}\selectfont\bfseries\color{headingcolor}Submitted To}\par
         \vspace{3pt}
         {\color{headingcolor}\rule{\linewidth}{0.7pt}}\par
-        \vspace{6pt}
-        \renewcommand{\arraystretch}{1.35}
-        \begin{tabular}{@{}l@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+        \vspace{8pt}
+        \renewcommand{\arraystretch}{1.38}
+        \begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{3.6cm}@{}}
             \ifdefempty{\SubmittedToInstructor}{}{%
                 \textbf{Instructor:} & \SubmittedToInstructor \\
             }%
-            \textbf{Department:}  & \DepartmentName \\
-            \textbf{Institution:} & \InstitutionShort \\
-            \textbf{Location:}    & \CollegeLocation \\
+            \textbf{Department:}      & \DepartmentName \\
+            \textbf{Practical Date:}  & \PracticalDate \\
+            \textbf{Submission Date:} & \SubmissionDate \\
         \end{tabular}
     \end{minipage}
 
-    \vspace{0.8cm}
-    \CoverDoubleRuleBottom
+    \vspace*{0.6cm}
 \end{titlepage}
 
 % Start main report body on page 1
@@ -350,18 +312,18 @@
 % ------------------------------------------------------------------------------
 \section{Title}
 
-\textbf{Implementation of Caesar Cipher (Encryption and Decryption) Using Python.}
+\textbf{Implementation of Caesar Cipher (Encryption and Decryption) Using Python}
 
-This laboratory report documents the theoretical foundation, mathematical formulation, Python implementation, and experimental verification of the Caesar Cipher algorithm carried out as Lab Report~\LabReportNumber\ under the Department of~\DepartmentName.
+This lab report covers the working principle, encryption and decryption formulas, and Python implementation of the Caesar Cipher performed as Lab Report~\LabReportNumber\ in the Department of~\DepartmentName.
 
 % ------------------------------------------------------------------------------
 % SECTION 2: INTRODUCTION
 % ------------------------------------------------------------------------------
 \section{Introduction}
 
-Cryptography is the practice and study of techniques for secure communication in the presence of adversaries. Among classical cryptographic algorithms, the \textbf{Caesar Cipher} is one of the earliest and most widely known symmetric-key monoalphabetic substitution ciphers. Historically attributed to Julius Caesar for safeguarding confidential military messages, the cipher transforms readable text (\emph{plaintext}) into an unreadable format (\emph{ciphertext}) by shifting each letter of the alphabet forward by a fixed number of positions defined by a shared secret key.
+Cryptography is used to protect information by converting readable messages into a form that unauthorized users cannot easily understand. The \textbf{Caesar Cipher} is one of the oldest and simplest substitution ciphers. Named after Julius Caesar, who used it to protect military messages, it works by shifting every letter of the original message (\emph{plaintext}) forward in the alphabet by a fixed number of positions to produce the encoded message (\emph{ciphertext}).
 
-In mathematical terms, each letter of the 26-character English alphabet is mapped to an integer from $0$ to $25$ ($\text{A/a} = 0$, $\text{B/b} = 1$, $\dots$, $\text{Z/z} = 25$). Shifting is performed cyclically using modulo-$26$ arithmetic so that characters shifted past `\texttt{Z}' wrap back to `\texttt{A}'. Non-alphabetic characters such as spaces, digits, and punctuation marks remain unchanged, while the original letter case is preserved. Table~\ref{tab:notation} summarizes the mathematical symbols used in the Caesar Cipher formulas.
+To apply the cipher mathematically, each letter of the 26-letter English alphabet is assigned a number from $0$ to $25$ ($\text{A/a} = 0$, $\text{B/b} = 1$, $\dots$, $\text{Z/z} = 25$). Modulo-$26$ arithmetic is used so that shifts past `\texttt{Z}' wrap around back to `\texttt{A}'. Spaces, numbers, and punctuation marks are left as they are, and uppercase and lowercase letters keep their original case. Table~\ref{tab:notation} lists the symbols used in the formulas below.
 
 \begin{table}[htbp]
     \centering
@@ -372,17 +334,17 @@ In mathematical terms, each letter of the 26-character English alphabet is mappe
         \toprule
         \textbf{Symbol} & \textbf{Description} \\
         \midrule
-        $C$ & Ciphertext --- numerical position of the encrypted alphabetic character ($0 \le C \le 25$). \\
-        $P$ & Plaintext --- numerical position of the original alphabetic character ($0 \le P \le 25$). \\
-        $K$ & Secret key --- integer shift value shared between sender and receiver. \\
-        $\bmod\ 26$ & Modulo operation for the 26 English alphabets, keeping positions within the range $0$ to $25$. \\
+        $C$ & Ciphertext --- position of the encrypted letter ($0 \le C \le 25$). \\
+        $P$ & Plaintext --- position of the original letter ($0 \le P \le 25$). \\
+        $K$ & Secret key --- integer shift value shared by sender and receiver. \\
+        $\bmod\ 26$ & Modulo operation for the 26 English alphabets, keeping values between $0$ and $25$. \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \subsection{Encryption Formula}
 
-During encryption, each alphabetic character in the plaintext is shifted forward by $K$ positions along the alphabet. The mathematical formula for Caesar Cipher encryption is given in Equation~\eqref{eq:caesar-encrypt}:
+To encrypt a message, each plaintext letter is shifted forward by the secret key $K$ using modulo-$26$ arithmetic, as shown in Equation~\eqref{eq:caesar-encrypt}:
 
 \begin{equationbox}
 \begin{equation}
@@ -391,17 +353,17 @@ During encryption, each alphabetic character in the plaintext is shifted forward
 \end{equation}
 \end{equationbox}
 
-Where:
+Here:
 \begin{itemize}
-    \item $C$ represents the resulting ciphertext character index.
-    \item $P$ represents the original plaintext character index.
-    \item $K$ represents the secret key (shift value).
-    \item $\bmod\ 26$ represents the modulo operation over the 26 English alphabets.
+    \item $C$ is the ciphertext letter index.
+    \item $P$ is the plaintext letter index.
+    \item $K$ is the secret key (shift value).
+    \item $\bmod\ 26$ is the modulo operation over the 26 English alphabets.
 \end{itemize}
 
 \subsection{Decryption Formula}
 
-Decryption reverses the encryption process by shifting each ciphertext character backward by the same secret key $K$ positions to recover the original plaintext. The mathematical formula for Caesar Cipher decryption is given in Equation~\eqref{eq:caesar-decrypt}:
+To decrypt the ciphertext, the same key $K$ is subtracted from each encrypted letter's position so the shift is reversed and the original text is recovered:
 
 \begin{equationbox}
 \begin{equation}
@@ -410,20 +372,20 @@ Decryption reverses the encryption process by shifting each ciphertext character
 \end{equation}
 \end{equationbox}
 
-Where $C$, $P$, $K$, and $\bmod\ 26$ carry the same meanings defined in Table~\ref{tab:notation}. When $(C - K)$ evaluates to a negative integer, adding $26$ yields the congruent non-negative residue in the range $0$ to $25$; Python's modulo operator (\texttt{\%}) automatically handles negative dividends to return a valid alphabet index.
+If $(C - K)$ becomes negative, adding $26$ brings the result back into the range $0$ to $25$. In Python, the modulo operator (\texttt{\%}) handles negative numbers automatically, so no extra wrap-around check is needed.
 
 % ------------------------------------------------------------------------------
 % SECTION 3: OBJECTIVES
 % ------------------------------------------------------------------------------
 \section{Objectives}
 
-The primary objectives of this laboratory experiment are:
+The main objectives of this lab are:
 \begin{enumerate}
-    \item To understand the fundamental concept of classical symmetric-key substitution cryptography using the Caesar Cipher.
-    \item To study and apply the modular arithmetic formulas governing Caesar Cipher encryption and decryption.
-    \item To implement a complete and readable Caesar Cipher program in Python supporting both encryption and decryption with a user-defined secret key.
-    \item To verify the accuracy of the implementation using sample inputs and confirm exact recovery of the original plaintext.
-    \item To recognize the practical advantages, applications, and inherent security limitations of the Caesar Cipher.
+    \item To understand how the Caesar Cipher works as a basic symmetric substitution cipher.
+    \item To apply modulo-$26$ arithmetic to encrypt plaintext and decrypt ciphertext.
+    \item To write a Python program that encrypts and decrypts user-entered text using a secret key.
+    \item To test the program with sample inputs and confirm that decryption recovers the exact original message.
+    \item To identify the main advantages, common uses, and limitations of the Caesar Cipher.
 \end{enumerate}
 
 \newpage
@@ -432,13 +394,13 @@ The primary objectives of this laboratory experiment are:
 % ------------------------------------------------------------------------------
 \section{Advantages of Caesar Cipher}
 
-Although superseded by modern cryptographic standards for sensitive communications, the Caesar Cipher offers several notable advantages:
+Even though the Caesar Cipher is no longer used to protect sensitive data, it still has several useful qualities:
 \begin{itemize}
-    \item \textbf{Simplicity and Ease of Implementation:} The algorithm relies on basic addition, subtraction, and modulo arithmetic, making it straightforward to implement in software or perform manually without specialized tools.
-    \item \textbf{Low Computational Overhead:} Because each character is processed independently in constant time, the cipher runs in linear time complexity $O(n)$ for a message of length $n$ and requires minimal memory.
-    \item \textbf{Compact Single-Key Scheme:} Both encryption and decryption depend on a single integer shift key $K$, simplifying key representation and algorithmic logic.
-    \item \textbf{Exact and Lossless Reversibility:} Applying the decryption formula with the matching key reliably restores the exact original plaintext without data loss.
-    \item \textbf{Strong Pedagogical Value:} It serves as an accessible foundation for teaching modular arithmetic, character encoding (ASCII), substitution ciphers, and cryptanalysis techniques such as brute-force and frequency analysis.
+    \item \textbf{Easy to Understand and Implement:} The logic only uses addition, subtraction, and modulo arithmetic, so it can be coded quickly in any language or even worked out by hand.
+    \item \textbf{Fast Execution:} Each character is shifted in a single pass, giving a linear time complexity of $O(n)$ for a message of length $n$ with very little memory usage.
+    \item \textbf{Single Secret Key:} Only one integer shift value $K$ is needed for both encryption and decryption, keeping key handling simple.
+    \item \textbf{Exact Recovery of Text:} Decryption with the correct key always returns the exact original message without losing any characters.
+    \item \textbf{Good Starting Point for Learning:} It introduces core ideas in cryptography---such as substitution, ASCII values, modular arithmetic, and basic cryptanalysis---in a clear way.
 \end{itemize}
 
 % ------------------------------------------------------------------------------
@@ -446,25 +408,26 @@ Although superseded by modern cryptographic standards for sensitive communicatio
 % ------------------------------------------------------------------------------
 \section{Applications of Caesar Cipher}
 
-Due to its small keyspace of only 25 non-trivial shifts, the Caesar Cipher is not suitable for securing modern sensitive data; however, it remains useful in several educational and practical contexts:
+Because there are only 25 possible non-zero shifts, the Caesar Cipher is too weak for modern security needs. Still, it appears in several practical and learning contexts:
 \begin{itemize}
-    \item \textbf{Cryptography and Cybersecurity Education:} Commonly used in academic courses and laboratory exercises to demonstrate encryption, decryption, and classical cryptanalysis.
-    \item \textbf{Component of Polyalphabetic Ciphers:} Serves as the core shift operation inside classical polyalphabetic ciphers such as the Vigen\`{e}re cipher, which applies multiple Caesar shifts determined by a keyword.
-    \item \textbf{ROT13 Text Obfuscation:} A special instance of the Caesar Cipher with shift key $K = 13$ (which is self-inverse since $13 + 13 = 26 \equiv 0 \pmod{26}$), widely used online to conceal spoilers, puzzle hints, and answers from accidental reading.
-    \item \textbf{Puzzles and Capture-the-Flag (CTF) Competitions:} Frequently employed in introductory security challenges, cryptographic riddles, and educational games.
-    \item \textbf{Lightweight Non-Sensitive Masking:} Occasionally used for elementary text scrambling in scenarios where casual concealment rather than cryptographic security is sufficient.
+    \item \textbf{Teaching Cryptography:} Frequently used in computer science and cybersecurity labs to demonstrate basic encryption, decryption, and attacks like brute force and frequency analysis.
+    \item \textbf{Building Block for Other Ciphers:} Forms the basic shift step inside stronger classical ciphers such as the Vigen\`{e}re cipher, which applies different Caesar shifts based on a keyword.
+    \item \textbf{ROT13 Text Hiding:} A well-known variant with $K = 13$ (since $13 + 13 = 26 \equiv 0 \pmod{26}$, the same step both encodes and decodes text), often used online to hide spoilers, hints, or puzzle answers.
+    \item \textbf{Puzzles and CTF Challenges:} Commonly included in beginner Capture-the-Flag exercises, coding contests, and word puzzles.
+    \item \textbf{Simple Text Obfuscation:} Occasionally used when casual masking is enough and real cryptographic security is not required.
 \end{itemize}
 
+\newpage
 % ------------------------------------------------------------------------------
 % SECTION 6: IMPLEMENTATION USING PYTHON
 % ------------------------------------------------------------------------------
 \section{Implementation Using Python}
 
-The Caesar Cipher algorithm was implemented in Python~3 using standard built-in character conversion functions (\texttt{ord()} and \texttt{chr()}) and modular arithmetic. The program accepts a plaintext message and an integer secret key from the user, encrypts the message, decrypts the resulting ciphertext back to plaintext, and displays all outputs.
+The Caesar Cipher was implemented in Python~3 using the built-in \texttt{ord()} and \texttt{chr()} functions together with the modulo operator (\texttt{\%}). The program asks the user for a message and a shift key, encrypts the message, decrypts it back to the original text, and prints all three results.
 
 \subsection{Python Source Code}
 
-Listing~\ref{lst:caesar-python} presents the complete Python source code for the Caesar Cipher implementation.
+Listing~\ref{lst:caesar-python} shows the complete Python program.
 
 {\setstretch{1.05}
 \begin{lstlisting}[caption={Complete Python Implementation of the Caesar Cipher}, label={lst:caesar-python}]
@@ -507,18 +470,18 @@ print("Decrypted Message:", decrypted_message)
 \newpage
 \subsection{Explanation of the Program}
 
-The program in Listing~\ref{lst:caesar-python} is organized into modular, easy-to-follow steps:
+The main parts of the program in Listing~\ref{lst:caesar-python} work as follows:
 \begin{enumerate}
-    \item \textbf{Function Definition (\texttt{caesar\_cipher}):} The function accepts three parameters: the input string \texttt{text}, the integer shift \texttt{key}, and \texttt{mode} (defaulting to \texttt{"encrypt"}). It assigns \texttt{shift = key} for encryption and \texttt{shift = -key} for decryption, directly realizing Equations~\eqref{eq:caesar-encrypt} and~\eqref{eq:caesar-decrypt}.
-    \item \textbf{Alphabet Verification and Case Preservation:} Inside the \texttt{for} loop, \texttt{char.isalpha()} verifies whether each character is an alphabetic letter. The base ASCII code is set to \texttt{ord('A')} ($65$) for uppercase letters and \texttt{ord('a')} ($97$) for lowercase letters so that output casing matches the input.
-    \item \textbf{Modular Shift Operation:} Subtracting \texttt{base} from \texttt{ord(char)} normalizes the letter to an index between $0$ and $25$. Adding \texttt{shift} and computing \texttt{\% 26} wraps the index within the English alphabet, and adding \texttt{base} followed by \texttt{chr()} converts the index back into its shifted character.
-    \item \textbf{Handling Non-Alphabetic Characters:} Spaces, numbers, and punctuation marks fail the \texttt{isalpha()} check and are appended to \texttt{result} unaltered.
-    \item \textbf{Input, Execution, and Output:} The main body reads the user's message via \texttt{input()} and parses the secret key with \texttt{int(input())}. It invokes \texttt{caesar\_cipher()} first in \texttt{"encrypt"} mode to obtain \texttt{encrypted\_message}, then in \texttt{"decrypt"} mode on the ciphertext to recover \texttt{decrypted\_message}, and prints all three messages clearly.
+    \item \textbf{\texttt{caesar\_cipher()} Function:} Takes \texttt{text}, \texttt{key}, and \texttt{mode} (set to \texttt{"encrypt"} by default). It uses \texttt{shift = key} when encrypting and \texttt{shift = -key} when decrypting, matching Equations~\eqref{eq:caesar-encrypt} and~\eqref{eq:caesar-decrypt}.
+    \item \textbf{Checking Letters and Keeping Case:} Inside the \texttt{for} loop, \texttt{char.isalpha()} checks whether the current character is a letter. For uppercase letters, \texttt{base} is set to \texttt{ord('A')} ($65$), and for lowercase letters it is set to \texttt{ord('a')} ($97$). This keeps uppercase letters uppercase and lowercase letters lowercase after shifting.
+    \item \textbf{Applying the Shift:} Subtracting \texttt{base} from \texttt{ord(char)} converts the letter to a number between $0$ and $25$. Adding \texttt{shift} and taking \texttt{\% 26} wraps the value within the alphabet, and \texttt{chr(... + base)} turns the shifted number back into a character.
+    \item \textbf{Keeping Other Characters Unchanged:} Spaces, digits, and punctuation marks do not pass \texttt{isalpha()}, so they are added to \texttt{result} without any change.
+    \item \textbf{User Input and Output:} The program reads the plaintext with \texttt{input()} and converts the shift key to an integer using \texttt{int(input())}. It calls \texttt{caesar\_cipher()} once to encrypt \texttt{message} and again to decrypt \texttt{encrypted\_message}, then displays the original, encrypted, and decrypted text.
 \end{enumerate}
 
 \subsection{Sample Output}
 
-Executing the Python program with the input message \texttt{Hello} and secret key \texttt{3} yields the terminal interaction shown below:
+Running the program with the message \texttt{Hello} and secret key \texttt{3} gives the following output:
 
 \begin{terminalbox}[Sample Execution Output (Python 3)]
 {\setstretch{1.2}\ttfamily\small
@@ -529,7 +492,7 @@ Encrypted Message: Khoor\\
 Decrypted Message: Hello}
 \end{terminalbox}
 
-To verify the program output against the mathematical formulas, Table~\ref{tab:trace} traces the character-by-character transformation of \texttt{Hello} with secret key $K = 3$.
+Table~\ref{tab:trace} shows how each character of \texttt{Hello} is shifted step by step for $K = 3$.
 
 \begin{table}[H]
     \centering
@@ -553,15 +516,15 @@ To verify the program output against the mathematical formulas, Table~\ref{tab:t
 
 \subsection{Result}
 
-The Python implementation of the Caesar Cipher was executed and verified successfully. For the input message \texttt{Hello} and secret key $K = 3$, the encryption routine produced the expected ciphertext \texttt{Khoor}, and the decryption routine accurately restored the original plaintext \texttt{Hello} while maintaining letter casing. All computed character shifts agreed completely with the theoretical modular arithmetic values in Table~\ref{tab:trace}.
+The program ran without errors and matched the manual calculation in Table~\ref{tab:trace}. Encrypting \texttt{Hello} with key $K = 3$ produced \texttt{Khoor}, and decrypting \texttt{Khoor} with the same key returned \texttt{Hello} with the original letter casing intact.
 
 % ------------------------------------------------------------------------------
 % SECTION 7: CONCLUSION
 % ------------------------------------------------------------------------------
 \section{Conclusion}
 
-In this laboratory exercise, the Caesar Cipher was thoroughly studied and implemented using Python. Both the encryption formula $C = (P + K) \bmod 26$ and the decryption formula $P = (C - K) \bmod 26$ were translated into a clean, reusable Python function capable of preserving character case and non-alphabetic symbols. Testing with the sample plaintext \texttt{Hello} and shift key $K = 3$ verified accurate encryption to \texttt{Khoor} and lossless decryption back to \texttt{Hello}.
+In this lab, the Caesar Cipher was studied and implemented in Python using the encryption formula $C = (P + K) \bmod 26$ and the decryption formula $P = (C - K) \bmod 26$. Running the program with \texttt{Hello} and key $K = 3$ confirmed that it correctly encrypts the input to \texttt{Khoor} and recovers the original text on decryption while preserving letter case and non-alphabetic characters.
 
-Overall, this experiment reinforced the foundational principles of classical substitution cryptography and modular arithmetic. While the Caesar Cipher is simple, fast, and valuable for instructional purposes, its limited keyspace of only 25 effective shifts leaves it vulnerable to brute-force and frequency analysis attacks, highlighting the necessity of modern, cryptographically strong algorithms for real-world data protection.
+Writing this program gave practical experience with modular arithmetic and ASCII character manipulation in classical cryptography. At the same time, it is clear that having only 25 useful shift keys makes the Caesar Cipher easy to break by brute force or frequency analysis, which is why modern systems depend on much stronger encryption algorithms.
 
 \end{document}
