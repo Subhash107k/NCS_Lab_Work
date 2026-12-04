@@ -41,6 +41,8 @@
 *.fmt
 *.pyg
 _minted-*/
+main.tex
+assets/
 
 # Uncomment the line below if you do not want compiled PDFs committed to Git
 # *.pdf
