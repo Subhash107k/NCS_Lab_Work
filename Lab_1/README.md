@@ -1,18 +1,21 @@
-# Lab Report 01: Caesar Cipher (LaTeX Project)
+# Lab 01: Caesar Cipher
 
-LaTeX laboratory report and Python implementation for **Lab 01: Caesar Cipher**.
+Python implementation and laboratory report for **Lab 01: Caesar Cipher**.
 
 ## Project Structure
 
 ```text
 Lab_1/
-├── assets/
-│   └── college_logo.png      # College emblem used on the cover page
-├── caesar_cipher.py          # Standalone Python 3 implementation
-├── main.tex                  # Complete LaTeX source document
-├── caesar_Cipher.pdf         # Compiled PDF report
-└── README.md                 # Compilation and customization guide
+├── caesar_cipher.py          # Python 3 implementation of the Caesar Cipher
+├── caesar_Cipher.pdf         # Laboratory report (PDF)
+└── README.md                 # Lab overview and usage guide
 ```
+
+## Overview
+
+- **Encryption:** $C = (P + K) \bmod 26$
+- **Decryption:** $P = (C - K) \bmod 26$
+- **Report:** [caesar_Cipher.pdf](caesar_Cipher.pdf)
 
 ## Running the Python Program
 
@@ -21,7 +24,7 @@ cd Lab_1
 python caesar_cipher.py
 ```
 
-Sample interaction:
+### Sample Output
 
 ```text
 Enter the original message: Hello
@@ -31,55 +34,3 @@ Original Message: Hello
 Encrypted Message: Khoor
 Decrypted Message: Hello
 ```
-
-## Compilation Instructions
-
-`main.tex` automatically detects the active LaTeX engine (`pdfLaTeX`, `XeLaTeX`, or `LuaLaTeX`) and selects Times New Roman-style typography without missing-font errors:
-
-| Engine | Serif Font Used | Monospace Font Used |
-| --- | --- | --- |
-| **XeLaTeX / LuaLaTeX** (Windows / macOS) | Times New Roman | Consolas (or TeX Gyre Cursor) |
-| **XeLaTeX / LuaLaTeX** (Overleaf / Linux) | TeX Gyre Termes (Times-compatible) | TeX Gyre Cursor (or Latin Modern Mono) |
-| **pdfLaTeX** (Overleaf default) | `newtxtext` + `newtxmath` | `inconsolata` |
-
-### Option 1: Compile on Overleaf (Recommended)
-
-1. Compress the `Lab_1/` folder (containing `main.tex` and `assets/college_logo.png`) into a `.zip` archive, or upload the files directly into a new blank Overleaf project preserving the `assets/college_logo.png` path.
-2. Set **Main document** to `main.tex` (Menu → Settings).
-3. Click **Recompile**. It builds cleanly with Overleaf's default **pdfLaTeX** compiler, or you can switch **Compiler** to **XeLaTeX** or **LuaLaTeX** in the Overleaf menu.
-4. Download the generated PDF from the toolbar.
-
-### Option 2: Compile Locally (TeX Live / MiKTeX)
-
-Open a terminal inside `Lab_1/` and run one of the following commands. Run twice so cross-references (`Table`, `Equation`, `Listing`) resolve cleanly.
-
-**Using XeLaTeX (uses system Times New Roman on Windows/macOS):**
-```bash
-xelatex -jobname=caesar_Cipher main.tex
-xelatex -jobname=caesar_Cipher main.tex
-```
-
-**Using LuaLaTeX:**
-```bash
-lualatex -jobname=caesar_Cipher main.tex
-lualatex -jobname=caesar_Cipher main.tex
-```
-
-**Using pdfLaTeX:**
-```bash
-pdflatex -jobname=caesar_Cipher main.tex
-pdflatex -jobname=caesar_Cipher main.tex
-```
-
-**Using `latexmk` (automatic multi-pass build):**
-```bash
-latexmk -xelatex -jobname=caesar_Cipher main.tex
-# or
-latexmk -pdf -jobname=caesar_Cipher main.tex
-```
-
-## Included Packages
-
-All packages used in `main.tex` are part of standard Overleaf, TeX Live, and MiKTeX distributions:
-
-`iftex`, `amsmath`, `amssymb` (XeLaTeX/LuaLaTeX), `fontspec` (XeLaTeX/LuaLaTeX), `newtxtext`/`newtxmath`/`inconsolata` (pdfLaTeX), `microtype`, `upquote`, `etoolbox`, `geometry`, `graphicx`, `xcolor`, `setspace`, `fancyhdr`, `titlesec`, `listings`, `array`, `booktabs`, `caption`, `float`, `enumitem`, `tcolorbox`, `hyperref`.
